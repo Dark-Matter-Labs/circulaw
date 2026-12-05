@@ -5,6 +5,10 @@ import { usePathname, useRouter } from 'next/navigation';
 
 import { IconChevronLeft, IconChevronRight } from '@tabler/icons-react';
 
+// CSS capitalize would turn these into "Eu-Wetgeving", so they get a fixed label.
+const LABELS = { 'eu-wetgeving': 'EU-wetgeving' };
+const crumbClass = (pathName) => (LABELS[pathName] ? '' : 'capitalize');
+
 export default function Breadcrumb({ pageType }) {
   const paths = usePathname();
   const pathNames = paths.split('/').filter((path) => path && path !== 'over');
@@ -53,19 +57,19 @@ export default function Breadcrumb({ pageType }) {
             pathNames.length > 1 && pathName !== pathNames.slice(-1)[0] ? (
               <li key={id}>
                 <Link
-                  className='ml-2 flex flex-row items-center capitalize hover:text-green-400 focus:text-green-300 focus:ring-2 focus:ring-white active:text-cl-black'
+                  className={`${crumbClass(pathName)} ml-2 flex flex-row items-center hover:text-green-400 focus:text-green-300 focus:ring-2 focus:ring-white active:text-cl-black`}
                   href={id === 0 ? `/${pathName}` : `/${pathNames[0]}/${pathNames[1]}`}
                 >
-                  {pathName}
+                  {LABELS[pathName] ?? pathName}
                   <IconChevronRight className='ml-2 size-3' />
                 </Link>
               </li>
             ) : (
               <li
                 key={pathName}
-                className='ml-2 flex max-w-[20ch] flex-row items-center overflow-hidden whitespace-nowrap capitalize text-cl-black'
+                className={`${crumbClass(pathName)} ml-2 flex max-w-[20ch] flex-row items-center overflow-hidden whitespace-nowrap text-cl-black`}
               >
-                <span className='truncate'>{pathName}</span> {/* For Mobile: Single Line Clamp */}
+                <span className='truncate'>{LABELS[pathName] ?? pathName}</span> {/* For Mobile: Single Line Clamp */}
               </li>
             ),
           )}
