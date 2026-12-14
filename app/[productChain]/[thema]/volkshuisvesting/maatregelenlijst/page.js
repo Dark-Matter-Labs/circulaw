@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 import Header from '@/components/headers';
@@ -7,7 +8,8 @@ import NewButton from '@/components/shared/new-button';
 // unless VOLKSHUISVESTING_LIVE=true. Reports cite this URL, so keep it stable.
 export const metadata = {
   title: 'Maatregelenlijst volkshuisvesting - CircuLaw',
-  description: '[Placeholder] Download de maatregelenlijst voor het volkshuisvestingsprogramma.',
+  description:
+    'Een keuzemenu met maatregelen voor toekomstbestendig bouwen in het gemeentelijke volkshuisvestingsprogramma, gebaseerd op meer dan 30 programma’s.',
   alternates: { canonical: '/bouw/woningen/volkshuisvesting/maatregelenlijst' },
 };
 
@@ -32,22 +34,58 @@ export default async function MaatregelenlijstPage(props) {
         imageURL='/big-decoration.png'
       />
       <div className='global-margin p-base my-10 flex max-w-[700px] flex-col gap-y-4 md:my-20'>
-        <h2 className='heading-xl-semibold sm:heading-2xl-semibold'>
-          [Placeholder] Over de maatregelenlijst
-        </h2>
+        <h2 className='heading-xl-semibold sm:heading-2xl-semibold'>Over de maatregelenlijst</h2>
         <p>
-          [Placeholder] Wat de lijst bevat, voor wie hij bedoeld is en dat hij hoort bij de
-          handreikingen voor Noord-Holland, Friesland en CircuLaw.
+          Welke maatregelen kun je opnemen in je volkshuisvestingsprogramma om toekomstbestendig te
+          bouwen? Deze lijst helpt je kiezen. Hij hoort bij de handreikingen die CircuLaw maakte
+          voor de provincies Noord-Holland en Fryslân, en bij de algemene handreiking van CircuLaw.
         </p>
         <p>
-          [Placeholder] Hoe je de lijst gebruikt: maatregelen zijn keuzeopties en suggesties per
-          thema.
+          Voor de lijst analyseerden we{' '}
+          <span className='p-base-semibold'>
+            meer dan 30 gepubliceerde volkshuisvestingsprogramma&apos;s
+          </span>{' '}
+          van grote en kleine gemeenten in heel Nederland. We vulden hem aan met maatregelen uit
+          omgevings- en uitvoeringsprogramma&apos;s en uit de databases van CircuLaw en Building
+          Balance. Per maatregel zie je welke gemeenten hem al toepassen.
         </p>
-        <div className='mt-6'>
+
+        <h3 className='heading-xl-semibold mt-6'>Zo gebruik je de lijst</h3>
+        <ul className='ml-6 flex list-outside list-disc flex-col gap-y-4'>
+          <li>
+            <span className='p-base-semibold'>Het is een keuzemenu.</span> Je hoeft niet alle
+            maatregelen over te nemen. Kies wat past bij de situatie in je gemeente, het beleid van
+            je provincie en je eigen doelen.
+          </li>
+          <li>
+            <span className='p-base-semibold'>Maak de maatregelen van jezelf.</span> Je mag de
+            formulering aanpassen. Gaat een maatregel over meerdere onderwerpen, zoals biobased en
+            secundaire materialen? Dan kun je ook één richting kiezen.
+          </li>
+          <li>
+            <span className='p-base-semibold'>Let op stikstof en netcongestie.</span> Veel
+            maatregelen helpen hier indirect bij. Voor netcongestie, kijk bij netbewust bouwen en
+            renoveren. Voor stikstof, kijk bij bouwlogistiek.
+          </li>
+        </ul>
+
+        <div className='rounded-cl mt-10 bg-green-50 p-6 md:p-10'>
+          <h3 className='heading-xl-semibold mb-6'>Download de maatregelenlijst</h3>
           <NewButton variant='primaryDark' icon='download' href={SHEET} newTab={true}>
             Download maatregelenlijst (Excel)
           </NewButton>
         </div>
+
+        <p className='mt-6'>
+          Wil je weten hoe je de maatregelen opneemt in je programma?{' '}
+          <Link
+            href='/bouw/woningen/volkshuisvesting'
+            className='link-interaction text-green-500 underline'
+          >
+            Lees de aanpak stap voor stap
+          </Link>
+          .
+        </p>
       </div>
     </>
   );
