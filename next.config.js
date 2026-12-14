@@ -1,11 +1,26 @@
 // next.config.js
 // const { redirects } = require('./utils/redirects')
 
+// The volkshuisvesting pages are cited in reports before launch. Production
+// sends them to /bouw/woningen until VOLKSHUISVESTING_LIVE=true; previews and
+// local dev show them for review.
+const volkshuisvestingHidden =
+  process.env.VERCEL_ENV === 'production' && process.env.VOLKSHUISVESTING_LIVE !== 'true';
+
 const nextConfig = {
   // reactStrictMode: false,
   // redirects,
   async redirects() {
     return [
+      ...(volkshuisvestingHidden
+        ? [
+            {
+              source: '/bouw/woningen/volkshuisvesting/:path*',
+              destination: '/bouw/woningen',
+              permanent: false,
+            },
+          ]
+        : []),
       {
         source: '/houtbouw-stimuleren',
         destination: '/bouw/houtbouw',

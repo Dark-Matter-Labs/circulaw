@@ -1,11 +1,6 @@
 {
     "redirects": [
         {
-            "source": "/bouw/woningen/volkshuisvesting/maatregelenlijst",
-            "destination": "/bouw/woningen",
-            "permanent": false
-        },
-        {
             "source": "/green-deal-spreadsheet",
             "destination": "https://docs.google.com/spreadsheets/d/1o93nEx9wSxubxo2oaVxjy-Jwu-HDfv5LNCicZMPUD9A/edit?usp=sharing",
             "permanent": false
