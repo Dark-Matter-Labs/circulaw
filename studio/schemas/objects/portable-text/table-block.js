@@ -4,6 +4,7 @@ export const TABLE_LAYOUTS = [
   { title: 'Tabel', value: 'table' },
   { title: 'Kaarten', value: 'cards' },
   { title: 'Tijdlijn', value: 'timeline' },
+  { title: 'Vergelijking', value: 'comparison' },
 ];
 
 export default {
@@ -23,7 +24,7 @@ export default {
       name: 'layout',
       type: 'string',
       description:
-        'Tabel: klassieke tabel (kaarten op mobiel). Kaarten: elke rij als kaart, handig bij lange teksten. Tijdlijn: kolommen datum, mijlpaal, toelichting.',
+        'Tabel: klassieke tabel (kaarten op mobiel). Kaarten: elke rij als kaart, handig bij lange teksten. Tijdlijn: kolommen datum, mijlpaal, toelichting. Vergelijking: kolommen onderwerp, oud, nieuw; oud wordt grijs en nieuw valt op.',
       options: { list: TABLE_LAYOUTS, layout: 'radio', direction: 'horizontal' },
       initialValue: 'table',
       validation: (Rule) => Rule.required(),
@@ -32,7 +33,8 @@ export default {
       title: 'Tabel',
       name: 'table',
       type: 'table',
-      description: 'De eerste rij wordt gebruikt als kolomkoppen.',
+      description:
+        'De eerste rij wordt gebruikt als kolomkoppen. Typ " | " (met spaties) in een cel voor een nieuwe regel.',
       validation: (Rule) =>
         Rule.custom((table) =>
           table?.rows?.length > 1 ? true : 'Voeg een koprij en minstens één rij toe',
