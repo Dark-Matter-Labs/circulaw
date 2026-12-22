@@ -58,7 +58,7 @@ export default function Breadcrumb({ pageType }) {
               <li key={id}>
                 <Link
                   className={`${crumbClass(pathName)} ml-2 flex flex-row items-center hover:text-green-400 focus:text-green-300 focus:ring-2 focus:ring-white active:text-cl-black`}
-                  href={id === 0 ? `/${pathName}` : `/${pathNames[0]}/${pathNames[1]}`}
+                  href={`/${pathNames.slice(0, id + 1).join('/')}`}
                 >
                   {LABELS[pathName] ?? pathName}
                   <IconChevronRight className='ml-2 size-3' />
